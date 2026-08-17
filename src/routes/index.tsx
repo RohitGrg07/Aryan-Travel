@@ -27,6 +27,8 @@ import gurudongmarImg from "@/assets/gurudongmar.jpg";
 import clipPeaks from "@/assets/clip-peaks.mp4.asset.json";
 import clipLake from "@/assets/clip-lake.mp4.asset.json";
 import clipMonastery from "@/assets/clip-monastery.mp4.asset.json";
+import logoMark from "@/assets/aryan-mark.png.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -149,10 +151,17 @@ function Index() {
     <div className="min-h-screen bg-background">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <a href="#top" className="flex items-center gap-2">
-            <Mountain className="h-5 w-5 text-primary" />
+          <a href="#top" className="flex items-center gap-2.5">
+            <img
+              src={logoMark.url}
+              alt="Aryan Tours & Travels logo"
+              width={44}
+              height={44}
+              className="h-10 w-10 object-contain"
+            />
             <span className="font-display text-lg tracking-tight">Aryan Tours</span>
           </a>
+
           <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
             <a className="transition-colors hover:text-foreground" href="#journeys">Journeys</a>
             <a className="transition-colors hover:text-foreground" href="#glimpses">Glimpses</a>
@@ -374,11 +383,12 @@ function Index() {
               <Phone className="h-4 w-4" /> +91 78380 52199
             </a>
             <a
-              href="mailto:hello@aryantours.in"
+              href="mailto:aryantravelgtk@gmail.com"
               className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-medium backdrop-blur transition-colors hover:bg-surface"
             >
-              <Mail className="h-4 w-4" /> hello@aryantours.in
+              <Mail className="h-4 w-4" /> aryantravelgtk@gmail.com
             </a>
+
           </div>
         </div>
       </section>
