@@ -26,7 +26,7 @@ function GlimpseCard({ glimpse }: { glimpse: Glimpse }) {
   };
 
   return (
-    <figure className="group relative overflow-hidden rounded-2xl border border-border lift">
+    <figure className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-border lift">
       <video
         ref={ref}
         src={glimpse.url}
