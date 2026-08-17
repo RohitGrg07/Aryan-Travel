@@ -329,21 +329,17 @@ function Index() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {guides.map((g, i) => (
               <div key={g.title} className="rounded-2xl border border-border p-6">
-                {[<Compass key="a" />, <CalendarDays key="b" />, <ShieldCheck key="c" />, <Mountain key="d" />][
-                  i
-                ] && (
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-primary">
-                    {i === 0 ? (
-                      <CalendarDays className="h-5 w-5" />
-                    ) : i === 1 ? (
-                      <Compass className="h-5 w-5" />
-                    ) : i === 2 ? (
-                      <ShieldCheck className="h-5 w-5" />
-                    ) : (
-                      <Mountain className="h-5 w-5" />
-                    )}
-                  </span>
-                )}
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-primary">
+                  {i === 0 ? (
+                    <CalendarDays className="h-5 w-5" />
+                  ) : i === 1 ? (
+                    <Compass className="h-5 w-5" />
+                  ) : i === 2 ? (
+                    <ShieldCheck className="h-5 w-5" />
+                  ) : (
+                    <Mountain className="h-5 w-5" />
+                  )}
+                </span>
                 <h3 className="mt-4 text-xl">{g.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{g.text}</p>
               </div>
