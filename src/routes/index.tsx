@@ -1,24 +1,400 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  ArrowRight,
+  Mountain,
+  Phone,
+  Mail,
+  MapPin,
+  Compass,
+  CalendarDays,
+  ShieldCheck,
+  Menu,
+  X,
+} from "lucide-react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { ImageCarousel, type Slide } from "@/components/ImageCarousel";
+import { VideoGlimpses, type Glimpse } from "@/components/VideoGlimpses";
+
+import heroImg from "@/assets/hero-kanchenjunga.jpg";
+import tsomgoImg from "@/assets/tsomgo.jpg";
+import yumthangImg from "@/assets/yumthang.jpg";
+import gangtokImg from "@/assets/gangtok.jpg";
+import monasteryImg from "@/assets/monastery.jpg";
+import silkrouteImg from "@/assets/silkroute.jpg";
+import darjeelingImg from "@/assets/darjeeling.jpg";
+import gurudongmarImg from "@/assets/gurudongmar.jpg";
+import clipPeaks from "@/assets/clip-peaks.mp4.asset.json";
+import clipLake from "@/assets/clip-lake.mp4.asset.json";
+import clipMonastery from "@/assets/clip-monastery.mp4.asset.json";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Aryan Tours & Travels | Sikkim & Darjeeling Tour Packages" },
+      {
+        name: "description",
+        content:
+          "Customised Sikkim holidays across Gangtok, Lachung, Lachen, Pelling and Darjeeling. Handpicked stays, permits handled, 24x7 on-trip support.",
+      },
+      { property: "og:title", content: "Aryan Tours & Travels | Sikkim Tour Packages" },
+      {
+        property: "og:description",
+        content:
+          "Handcrafted Himalayan journeys built around your dates, pace and people — Sikkim, Darjeeling and beyond.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const slides: Slide[] = [
+  {
+    src: gurudongmarImg,
+    title: "Gurudongmar Lake",
+    region: "North Sikkim · 17,800 ft",
+    blurb: "A sacred blue mirror on the high plateau, best reached at first light from Lachen.",
+  },
+  {
+    src: yumthangImg,
+    title: "Yumthang Valley",
+    region: "Valley of Flowers",
+    blurb: "Rhododendrons flood the meadows between April and June, hot springs a short walk away.",
+  },
+  {
+    src: tsomgoImg,
+    title: "Tsomgo Lake",
+    region: "East Sikkim · Silk Route",
+    blurb: "Glacial water that changes colour with the season, an hour from Gangtok.",
+  },
+  {
+    src: darjeelingImg,
+    title: "Darjeeling Tea Country",
+    region: "West Bengal",
+    blurb: "Toy train mornings, sunrise at Tiger Hill and estates that run to the horizon.",
+  },
+  {
+    src: silkrouteImg,
+    title: "Old Silk Route",
+    region: "Zuluk · Nathula",
+    blurb: "Thirty-two hairpin bends climbing through cloud on the historic trade road.",
+  },
+];
+
+const glimpses: Glimpse[] = [
+  {
+    url: clipPeaks.url,
+    poster: heroImg,
+    title: "Sunrise over Kanchenjunga",
+    caption: "Glimpse 01",
+  },
+  { url: clipLake.url, poster: tsomgoImg, title: "Wind on Tsomgo", caption: "Glimpse 02" },
+  {
+    url: clipMonastery.url,
+    poster: monasteryImg,
+    title: "Morning at Rumtek",
+    caption: "Glimpse 03",
+  },
+];
+
+const packages = [
+  { name: "Gangtok Escape", nights: "03N / 04D", places: "Gangtok · Tsomgo", img: gangtokImg },
+  {
+    name: "Gangtok · Lachung",
+    nights: "04N / 05D",
+    places: "Yumthang Valley",
+    img: yumthangImg,
+  },
+  {
+    name: "Lachen · Lachung Circuit",
+    nights: "05N / 06D",
+    places: "Gurudongmar",
+    img: gurudongmarImg,
+  },
+  { name: "Gangtok · Pelling", nights: "05N / 06D", places: "Monasteries", img: monasteryImg },
+  { name: "North Sikkim Grand", nights: "06N / 07D", places: "Lachen · Yumthang", img: silkrouteImg },
+  {
+    name: "Sikkim & Darjeeling",
+    nights: "07N / 08D",
+    places: "Pelling · Darjeeling",
+    img: darjeelingImg,
+  },
+];
+
+const guides = [
+  { title: "Best time to visit", text: "March–June for blooms, October–December for clear peaks." },
+  { title: "How to reach", text: "Fly to Bagdogra/Pakyong, rail to NJP, road from Siliguri." },
+  { title: "Permits & papers", text: "Protected area permits for North Sikkim and Nathula, handled by us." },
+  { title: "Altitude care", text: "Acclimatise a night in Lachen, hydrate, move slow above 14,000 ft." },
+];
+
+const marquee = [
+  "Gangtok",
+  "Lachung",
+  "Lachen",
+  "Pelling",
+  "Ravangla",
+  "Namchi",
+  "Zuluk",
+  "Yuksom",
+  "Darjeeling",
+];
+
 function Index() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+          <a href="#top" className="flex items-center gap-2">
+            <Mountain className="h-5 w-5 text-primary" />
+            <span className="font-display text-lg tracking-tight">Aryan Tours</span>
+          </a>
+          <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+            <a className="transition-colors hover:text-foreground" href="#journeys">Journeys</a>
+            <a className="transition-colors hover:text-foreground" href="#glimpses">Glimpses</a>
+            <a className="transition-colors hover:text-foreground" href="#packages">Packages</a>
+            <a className="transition-colors hover:text-foreground" href="#guides">Guides</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <a
+              href="tel:+917838052199"
+              className="hidden rounded-full bg-[image:var(--gradient-gold)] px-5 py-2 text-sm font-semibold text-primary-foreground sm:inline-flex"
+            >
+              +91 78380 52199
+            </a>
+            <button
+              type="button"
+              aria-label="Toggle menu"
+              className="md:hidden"
+              onClick={() => setOpen((o) => !o)}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+        {open && (
+          <nav className="flex flex-col gap-3 border-t border-border px-5 py-4 text-sm md:hidden">
+            <a onClick={() => setOpen(false)} href="#journeys">Journeys</a>
+            <a onClick={() => setOpen(false)} href="#glimpses">Glimpses</a>
+            <a onClick={() => setOpen(false)} href="#packages">Packages</a>
+            <a onClick={() => setOpen(false)} href="#guides">Guides</a>
+          </nav>
+        )}
+      </header>
+
+      {/* Hero */}
+      <section id="top" className="relative flex min-h-[92vh] items-end overflow-hidden">
+        <img
+          src={heroImg}
+          alt="Sunrise over the Kanchenjunga range in Sikkim"
+          width={1920}
+          height={1200}
+          className="absolute inset-0 h-full w-full object-cover ken-burns"
+        />
+        <div className="absolute inset-0 veil" />
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:pb-24">
+          <p className="eyebrow rise-in">Sikkim · Darjeeling · East Himalaya</p>
+          <h1 className="mt-4 max-w-4xl text-5xl leading-[0.95] rise-in sm:text-7xl lg:text-8xl">
+            Let us plan you a <span className="gold-text">perfect</span> Himalayan holiday
+          </h1>
+          <p className="mt-6 max-w-xl text-base text-muted-foreground rise-in sm:text-lg">
+            Handcrafted journeys across Gangtok, Lachung, Pelling and Darjeeling — designed around
+            your dates, your pace and your people.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#packages"
+              className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-gold)] px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-transform duration-500 hover:scale-[1.03]"
+            >
+              Explore packages <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-medium backdrop-blur transition-colors hover:bg-surface"
+            >
+              Plan my trip
+            </a>
+          </div>
+
+          <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-border pt-8">
+            {[
+              ["100+", "Curated packages"],
+              ["5000+", "Happy travellers"],
+              ["24 × 7", "On-trip support"],
+            ].map(([k, v]) => (
+              <div key={v}>
+                <dt className="font-display text-3xl text-foreground sm:text-4xl">{k}</dt>
+                <dd className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                  {v}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Marquee */}
+      <div className="overflow-hidden border-y border-border bg-surface py-4">
+        <div className="marquee-track flex w-max gap-10 whitespace-nowrap">
+          {[...marquee, ...marquee].map((m, i) => (
+            <span
+              key={`${m}-${i}`}
+              className="font-display text-xl text-muted-foreground sm:text-2xl"
+            >
+              {m} <span className="text-primary">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Carousel */}
+      <section id="journeys" className="mx-auto max-w-7xl px-5 py-20 sm:py-28">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">The scenery</p>
+            <h2 className="mt-3 text-4xl sm:text-5xl">Places we take you</h2>
+          </div>
+          <p className="max-w-sm text-sm text-muted-foreground">
+            Five signature landscapes that shape almost every itinerary we write.
+          </p>
+        </div>
+        <ImageCarousel slides={slides} />
+      </section>
+
+      {/* Video glimpses */}
+      <section id="glimpses" className="border-y border-border bg-surface py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Moving postcards</p>
+              <h2 className="mt-3 text-4xl sm:text-5xl">A glimpse in motion</h2>
+            </div>
+            <p className="max-w-sm text-sm text-muted-foreground">
+              Hover or tap a card to play. Short clips from the mornings our travellers wake up to.
+            </p>
+          </div>
+          <VideoGlimpses glimpses={glimpses} />
+        </div>
+      </section>
+
+      {/* Packages */}
+      <section id="packages" className="mx-auto max-w-7xl px-5 py-20 sm:py-28">
+        <div className="mb-10">
+          <p className="eyebrow">Sikkim best sellers</p>
+          <h2 className="mt-3 text-4xl sm:text-5xl">Itineraries people keep booking</h2>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {packages.map((p) => (
+            <article
+              key={p.name}
+              className="group overflow-hidden rounded-2xl surface-panel lift"
+            >
+              <div className="relative h-52 overflow-hidden">
+                <img
+                  src={p.img}
+                  alt={p.name}
+                  loading="lazy"
+                  width={1400}
+                  height={1000}
+                  className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-110"
+                />
+                <span className="absolute left-4 top-4 rounded-full bg-background/70 px-3 py-1 text-xs font-semibold backdrop-blur">
+                  {p.nights}
+                </span>
+              </div>
+              <div className="p-6">
+                <h3 className="text-2xl">{p.name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{p.places}</p>
+                <a
+                  href="#contact"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                >
+                  Send enquiry <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Guides */}
+      <section id="guides" className="border-y border-border bg-surface py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5">
+          <p className="eyebrow">Travel guides</p>
+          <h2 className="mt-3 text-4xl sm:text-5xl">Before you pack</h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {guides.map((g, i) => (
+              <div key={g.title} className="rounded-2xl border border-border p-6">
+                {[<Compass key="a" />, <CalendarDays key="b" />, <ShieldCheck key="c" />, <Mountain key="d" />][
+                  i
+                ] && (
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-primary">
+                    {i === 0 ? (
+                      <CalendarDays className="h-5 w-5" />
+                    ) : i === 1 ? (
+                      <Compass className="h-5 w-5" />
+                    ) : i === 2 ? (
+                      <ShieldCheck className="h-5 w-5" />
+                    ) : (
+                      <Mountain className="h-5 w-5" />
+                    )}
+                  </span>
+                )}
+                <h3 className="mt-4 text-xl">{g.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{g.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="relative overflow-hidden py-24">
+        <img
+          src={gangtokImg}
+          alt="Gangtok hillside at dusk"
+          loading="lazy"
+          width={1400}
+          height={1000}
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+        <div className="absolute inset-0 veil" />
+        <div className="relative mx-auto max-w-3xl px-5 text-center">
+          <p className="eyebrow">Custom trips</p>
+          <h2 className="mt-3 text-4xl sm:text-6xl">Tell us your dates. We'll do the rest.</h2>
+          <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
+            Permits, hand-picked stays, seasoned mountain drivers and a human on call through your
+            entire journey.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
+            <a
+              href="tel:+917838052199"
+              className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-gold)] px-7 py-3.5 text-sm font-semibold text-primary-foreground"
+            >
+              <Phone className="h-4 w-4" /> +91 78380 52199
+            </a>
+            <a
+              href="mailto:hello@aryantours.in"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-medium backdrop-blur transition-colors hover:bg-surface"
+            >
+              <Mail className="h-4 w-4" /> hello@aryantours.in
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-border bg-background">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 text-primary" /> Gangtok, Sikkim · India
+          </p>
+          <p>© {new Date().getFullYear()} Aryan Tours &amp; Travels. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
