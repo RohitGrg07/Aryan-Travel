@@ -240,12 +240,13 @@ function Index() {
             >
               Explore packages <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-medium backdrop-blur transition-colors hover:bg-surface"
+            <button
+              type="button"
+              onClick={() => setEnquiry("Custom Sikkim holiday")}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-7 py-3.5 text-sm font-medium transition-colors hover:bg-surface"
             >
               Plan my trip
-            </a>
+            </button>
           </div>
 
           <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-border pt-8">
@@ -404,10 +405,18 @@ function Index() {
             </a>
             <a
               href="mailto:aryantravelgtk@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-medium backdrop-blur transition-colors hover:bg-surface"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-7 py-3.5 text-sm font-medium transition-colors hover:bg-surface"
             >
               <Mail className="h-4 w-4" /> aryantravelgtk@gmail.com
             </a>
+            <button
+              type="button"
+              onClick={() => setEnquiry("Custom Sikkim holiday")}
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground"
+            >
+              Enquiry now
+            </button>
+
 
           </div>
         </div>
