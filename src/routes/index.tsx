@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Mountain,
@@ -15,6 +15,7 @@ import {
 
 import { ImageCarousel, type Slide } from "@/components/ImageCarousel";
 import { VideoGlimpses, type Glimpse } from "@/components/VideoGlimpses";
+import { EnquiryDialog } from "@/components/EnquiryDialog";
 
 import heroImg from "@/assets/hero-kanchenjunga.jpg";
 import tsomgoImg from "@/assets/tsomgo.jpg";
