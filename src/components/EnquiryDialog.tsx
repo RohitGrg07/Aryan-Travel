@@ -24,7 +24,7 @@ export function EnquiryDialog({
 }: {
   open: boolean;
   onClose: () => void;
-  subject?: string;
+  subject?: string | undefined;
 }) {
   const [sent, setSent] = useState(false);
 
