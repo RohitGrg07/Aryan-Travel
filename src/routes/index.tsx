@@ -147,10 +147,28 @@ const marquee = [
 
 function Index() {
   const [open, setOpen] = useState(false);
+  const [enquiry, setEnquiry] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
+      <EnquiryDialog
+        open={enquiry !== null}
+        subject={enquiry ?? undefined}
+        onClose={() => setEnquiry(null)}
+      />
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+          scrolled || open ? "border-b border-border/60 bg-background/90" : "bg-transparent"
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
           <a href="#top" className="flex items-center gap-2.5">
             <img
