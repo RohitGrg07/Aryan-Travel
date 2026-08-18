@@ -46,7 +46,7 @@ function GlimpseCard({ glimpse }: { glimpse: Glimpse }) {
         }}
         onClick={toggle}
       />
-      <div className="pointer-events-none absolute inset-0 veil opacity-90 transition-opacity duration-500 group-hover:opacity-60" />
+      <div className="pointer-events-none absolute inset-0 veil opacity-70 transition-opacity duration-500 group-hover:opacity-35" />
 
       {!playing && (
         <span className="pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary/90 text-primary-foreground">
@@ -61,7 +61,7 @@ function GlimpseCard({ glimpse }: { glimpse: Glimpse }) {
           setMuted((m) => !m);
           if (ref.current) ref.current.muted = !muted;
         }}
-        className="absolute right-3 top-3 rounded-full border border-border bg-background/60 p-2 backdrop-blur transition-colors hover:bg-background/85"
+        className="absolute right-3 top-3 rounded-full border border-border bg-background/80 p-2 transition-colors hover:bg-background"
       >
         {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
       </button>

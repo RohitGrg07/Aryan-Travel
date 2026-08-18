@@ -386,7 +386,7 @@ function Index() {
           loading="lazy"
           width={1400}
           height={1000}
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
         />
         <div className="absolute inset-0 veil" />
         <div className="relative mx-auto max-w-3xl px-5 text-center">
