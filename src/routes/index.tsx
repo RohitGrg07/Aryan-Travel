@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Mountain,
@@ -15,6 +15,7 @@ import {
 
 import { ImageCarousel, type Slide } from "@/components/ImageCarousel";
 import { VideoGlimpses, type Glimpse } from "@/components/VideoGlimpses";
+import { EnquiryDialog } from "@/components/EnquiryDialog";
 
 import heroImg from "@/assets/hero-kanchenjunga.jpg";
 import tsomgoImg from "@/assets/tsomgo.jpg";
@@ -146,10 +147,28 @@ const marquee = [
 
 function Index() {
   const [open, setOpen] = useState(false);
+  const [enquiry, setEnquiry] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
+      <EnquiryDialog
+        open={enquiry !== null}
+        subject={enquiry ?? undefined}
+        onClose={() => setEnquiry(null)}
+      />
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+          scrolled || open ? "border-b border-border/60 bg-background/90" : "bg-transparent"
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
           <a href="#top" className="flex items-center gap-2.5">
             <img
@@ -221,12 +240,13 @@ function Index() {
             >
               Explore packages <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-medium backdrop-blur transition-colors hover:bg-surface"
+            <button
+              type="button"
+              onClick={() => setEnquiry("Custom Sikkim holiday")}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-7 py-3.5 text-sm font-medium transition-colors hover:bg-surface"
             >
               Plan my trip
-            </a>
+            </button>
           </div>
 
           <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-border pt-8">
@@ -311,19 +331,20 @@ function Index() {
                   height={1000}
                   className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-110"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-background/70 px-3 py-1 text-xs font-semibold backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full bg-background/85 px-3 py-1 text-xs font-semibold">
                   {p.nights}
                 </span>
               </div>
               <div className="p-6">
                 <h3 className="text-2xl">{p.name}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{p.places}</p>
-                <a
-                  href="#contact"
+                <button
+                  type="button"
+                  onClick={() => setEnquiry(p.name)}
                   className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
                 >
                   Send enquiry <ArrowRight className="h-4 w-4" />
-                </a>
+                </button>
               </div>
             </article>
           ))}
@@ -365,7 +386,7 @@ function Index() {
           loading="lazy"
           width={1400}
           height={1000}
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
         />
         <div className="absolute inset-0 veil" />
         <div className="relative mx-auto max-w-3xl px-5 text-center">
@@ -384,10 +405,18 @@ function Index() {
             </a>
             <a
               href="mailto:aryantravelgtk@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-medium backdrop-blur transition-colors hover:bg-surface"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-7 py-3.5 text-sm font-medium transition-colors hover:bg-surface"
             >
               <Mail className="h-4 w-4" /> aryantravelgtk@gmail.com
             </a>
+            <button
+              type="button"
+              onClick={() => setEnquiry("Custom Sikkim holiday")}
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground"
+            >
+              Enquiry now
+            </button>
+
 
           </div>
         </div>
