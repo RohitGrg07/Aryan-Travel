@@ -330,19 +330,20 @@ function Index() {
                   height={1000}
                   className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-110"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-background/70 px-3 py-1 text-xs font-semibold backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full bg-background/85 px-3 py-1 text-xs font-semibold">
                   {p.nights}
                 </span>
               </div>
               <div className="p-6">
                 <h3 className="text-2xl">{p.name}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{p.places}</p>
-                <a
-                  href="#contact"
+                <button
+                  type="button"
+                  onClick={() => setEnquiry(p.name)}
                   className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
                 >
                   Send enquiry <ArrowRight className="h-4 w-4" />
-                </a>
+                </button>
               </div>
             </article>
           ))}
