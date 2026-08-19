@@ -45,6 +45,8 @@
   --color-surface-foreground: var(--surface-foreground);
   --color-gold: var(--gold);
   --color-glacier: var(--glacier);
+  --color-on-image: var(--on-image);
+  --color-on-image-muted: var(--on-image-muted);
 }
 
 :root {
