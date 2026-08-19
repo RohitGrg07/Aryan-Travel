@@ -422,11 +422,13 @@ function Index() {
           height={1000}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-background/25" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,oklch(0.2_0.04_250/0.5)_0%,oklch(0.2_0.04_250/0.62)_100%)]" />
         <div className="relative mx-auto max-w-3xl px-5 text-center">
-          <p className="eyebrow">Custom trips</p>
-          <h2 className="mt-3 text-4xl sm:text-6xl">Tell us your dates. We'll do the rest.</h2>
-          <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
+          <p className="eyebrow text-on-image-muted">Custom trips</p>
+          <h2 className="mt-3 text-4xl text-on-image sm:text-6xl">
+            Tell us your dates. We'll do the rest.
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-on-image-muted">
             Permits, hand-picked stays, seasoned mountain drivers and a human on call through your
             entire journey.
           </p>
