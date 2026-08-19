@@ -189,10 +189,10 @@ function Index() {
           </nav>
           <div className="flex items-center gap-3">
             <a
-              href="tel:+917838052199"
+              href="tel:+919382763775"
               className="hidden rounded-full bg-[image:var(--gradient-gold)] px-5 py-2 text-sm font-semibold text-primary-foreground sm:inline-flex"
             >
-              +91 78380 52199
+              +91 93827 63775
             </a>
             <button
               type="button"
@@ -398,10 +398,10 @@ function Index() {
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <a
-              href="tel:+917838052199"
+              href="tel:+919382763775"
               className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-gold)] px-7 py-3.5 text-sm font-semibold text-primary-foreground"
             >
-              <Phone className="h-4 w-4" /> +91 78380 52199
+              <Phone className="h-4 w-4" /> +91 93827 63775
             </a>
             <a
               href="mailto:aryantravelgtk@gmail.com"

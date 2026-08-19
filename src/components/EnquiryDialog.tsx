@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { X, Phone, IndianRupee, Settings, Headphones } from "lucide-react";
 
-export const ENQUIRY_PHONE = "+91 78380 52199";
-export const ENQUIRY_PHONE_HREF = "tel:+917838052199";
+export const ENQUIRY_PHONE = "+91 93827 63775";
+export const ENQUIRY_PHONE_HREF = "tel:+919382763775";
 export const ENQUIRY_EMAIL = "aryantravelgtk@gmail.com";
 
 const steps = [
