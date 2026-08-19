@@ -386,9 +386,9 @@ function Index() {
           loading="lazy"
           width={1400}
           height={1000}
-          className="absolute inset-0 h-full w-full object-cover opacity-45"
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 veil" />
+        <div className="absolute inset-0 bg-background/25" />
         <div className="relative mx-auto max-w-3xl px-5 text-center">
           <p className="eyebrow">Custom trips</p>
           <h2 className="mt-3 text-4xl sm:text-6xl">Tell us your dates. We'll do the rest.</h2>
