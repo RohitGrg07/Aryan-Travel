@@ -203,7 +203,7 @@ function Index() {
           <div className="flex items-center gap-3">
             <a
               href="tel:+919382763775"
-              className="hidden rounded-full bg-[image:var(--gradient-gold)] px-5 py-2 text-sm font-semibold text-primary-foreground sm:inline-flex"
+              className="hidden rounded-full bg-card px-5 py-2 text-sm font-semibold text-foreground shadow-[var(--shadow-soft)] transition-colors hover:bg-surface sm:inline-flex"
             >
               +91 93827 63775
             </a>
@@ -243,9 +243,8 @@ function Index() {
           />
         ))}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,oklch(0.2_0.04_250/0.55)_0%,oklch(0.2_0.04_250/0.3)_40%,oklch(0.2_0.04_250/0.72)_100%)]" />
-        <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:pb-24">
-          <p className="eyebrow rise-in text-on-image-muted">Sikkim · Darjeeling · East Himalaya</p>
-          <h1 className="mt-4 max-w-4xl text-5xl leading-[0.95] rise-in text-on-image sm:text-7xl lg:text-8xl">
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:pb-24 sm:pt-40">
+          <h1 className="max-w-4xl text-5xl leading-[0.95] rise-in text-on-image sm:text-7xl lg:text-8xl">
             Let us plan you a <span className="gold-text">perfect</span> Himalayan holiday
           </h1>
           <p className="mt-6 max-w-xl text-base text-on-image-muted rise-in sm:text-lg">
