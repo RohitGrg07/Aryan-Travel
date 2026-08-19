@@ -145,10 +145,23 @@ const marquee = [
   "Darjeeling",
 ];
 
+const heroSlides = [
+  { src: heroImg, alt: "Sunrise over the Kanchenjunga range in Sikkim" },
+  { src: gurudongmarImg, alt: "Gurudongmar Lake in North Sikkim" },
+  { src: yumthangImg, alt: "Yumthang Valley in bloom" },
+  { src: silkrouteImg, alt: "Hairpin bends of the Old Silk Route" },
+];
+
 function Index() {
   const [open, setOpen] = useState(false);
   const [enquiry, setEnquiry] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [hero, setHero] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setHero((i) => (i + 1) % heroSlides.length), 5500);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
