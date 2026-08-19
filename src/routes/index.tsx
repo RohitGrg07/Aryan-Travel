@@ -145,10 +145,23 @@ const marquee = [
   "Darjeeling",
 ];
 
+const heroSlides = [
+  { src: heroImg, alt: "Sunrise over the Kanchenjunga range in Sikkim" },
+  { src: gurudongmarImg, alt: "Gurudongmar Lake in North Sikkim" },
+  { src: yumthangImg, alt: "Yumthang Valley in bloom" },
+  { src: silkrouteImg, alt: "Hairpin bends of the Old Silk Route" },
+];
+
 function Index() {
   const [open, setOpen] = useState(false);
   const [enquiry, setEnquiry] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [hero, setHero] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setHero((i) => (i + 1) % heroSlides.length), 5500);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -216,20 +229,26 @@ function Index() {
 
       {/* Hero */}
       <section id="top" className="relative flex min-h-[92vh] items-end overflow-hidden">
-        <img
-          src={heroImg}
-          alt="Sunrise over the Kanchenjunga range in Sikkim"
-          width={1920}
-          height={1200}
-          className="absolute inset-0 h-full w-full object-cover ken-burns"
-        />
-        <div className="absolute inset-0 veil" />
+        {heroSlides.map((s, i) => (
+          <img
+            key={s.src}
+            src={s.src}
+            alt={s.alt}
+            loading={i === 0 ? "eager" : "lazy"}
+            width={1920}
+            height={1200}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-[var(--ease-silk)] ${
+              i === hero ? "ken-burns opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,oklch(0.2_0.04_250/0.55)_0%,oklch(0.2_0.04_250/0.3)_40%,oklch(0.2_0.04_250/0.72)_100%)]" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:pb-24">
-          <p className="eyebrow rise-in">Sikkim · Darjeeling · East Himalaya</p>
-          <h1 className="mt-4 max-w-4xl text-5xl leading-[0.95] rise-in sm:text-7xl lg:text-8xl">
+          <p className="eyebrow rise-in text-on-image-muted">Sikkim · Darjeeling · East Himalaya</p>
+          <h1 className="mt-4 max-w-4xl text-5xl leading-[0.95] rise-in text-on-image sm:text-7xl lg:text-8xl">
             Let us plan you a <span className="gold-text">perfect</span> Himalayan holiday
           </h1>
-          <p className="mt-6 max-w-xl text-base text-muted-foreground rise-in sm:text-lg">
+          <p className="mt-6 max-w-xl text-base text-on-image-muted rise-in sm:text-lg">
             Handcrafted journeys across Gangtok, Lachung, Pelling and Darjeeling — designed around
             your dates, your pace and your people.
           </p>
@@ -243,21 +262,36 @@ function Index() {
             <button
               type="button"
               onClick={() => setEnquiry("Custom Sikkim holiday")}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-7 py-3.5 text-sm font-medium transition-colors hover:bg-surface"
+              className="inline-flex items-center gap-2 rounded-full border border-on-image/40 bg-on-image/10 px-7 py-3.5 text-sm font-medium text-on-image backdrop-blur-[2px] transition-colors hover:bg-on-image/20"
             >
               Plan my trip
             </button>
           </div>
 
-          <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-border pt-8">
+          {/* Slide indicators */}
+          <div className="mt-10 flex items-center gap-3">
+            {heroSlides.map((s, i) => (
+              <button
+                key={s.src}
+                type="button"
+                aria-label={`Show ${s.alt}`}
+                onClick={() => setHero(i)}
+                className={`h-1 rounded-full transition-all duration-500 ${
+                  i === hero ? "w-12 bg-on-image" : "w-6 bg-on-image/40 hover:bg-on-image/70"
+                }`}
+              />
+            ))}
+          </div>
+
+          <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6 border-t border-on-image/25 pt-8">
             {[
               ["100+", "Curated packages"],
               ["5000+", "Happy travellers"],
               ["24 × 7", "On-trip support"],
             ].map(([k, v]) => (
               <div key={v}>
-                <dt className="font-display text-3xl text-foreground sm:text-4xl">{k}</dt>
-                <dd className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                <dt className="font-display text-3xl text-on-image sm:text-4xl">{k}</dt>
+                <dd className="mt-1 text-xs uppercase tracking-[0.2em] text-on-image-muted">
                   {v}
                 </dd>
               </div>
@@ -388,11 +422,13 @@ function Index() {
           height={1000}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-background/25" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,oklch(0.2_0.04_250/0.5)_0%,oklch(0.2_0.04_250/0.62)_100%)]" />
         <div className="relative mx-auto max-w-3xl px-5 text-center">
-          <p className="eyebrow">Custom trips</p>
-          <h2 className="mt-3 text-4xl sm:text-6xl">Tell us your dates. We'll do the rest.</h2>
-          <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
+          <p className="eyebrow text-on-image-muted">Custom trips</p>
+          <h2 className="mt-3 text-4xl text-on-image sm:text-6xl">
+            Tell us your dates. We'll do the rest.
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-on-image-muted">
             Permits, hand-picked stays, seasoned mountain drivers and a human on call through your
             entire journey.
           </p>
