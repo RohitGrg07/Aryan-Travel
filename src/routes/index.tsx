@@ -100,6 +100,24 @@ const glimpses: Glimpse[] = [
     title: "Morning at Rumtek",
     caption: "Glimpse 03",
   },
+  {
+    url: clipLake.url,
+    poster: gurudongmarImg,
+    title: "Stillness at Gurudongmar",
+    caption: "Glimpse 04",
+  },
+  {
+    url: clipPeaks.url,
+    poster: yumthangImg,
+    title: "Blooms in Yumthang",
+    caption: "Glimpse 05",
+  },
+  {
+    url: clipMonastery.url,
+    poster: silkrouteImg,
+    title: "Bends of the Silk Route",
+    caption: "Glimpse 06",
+  },
 ];
 
 const packages = [
@@ -194,11 +212,15 @@ function Index() {
             <span className="font-display text-lg tracking-tight">Aryan Tours</span>
           </a>
 
-          <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-            <a className="transition-colors hover:text-foreground" href="#journeys">Journeys</a>
-            <a className="transition-colors hover:text-foreground" href="#glimpses">Glimpses</a>
-            <a className="transition-colors hover:text-foreground" href="#packages">Packages</a>
-            <a className="transition-colors hover:text-foreground" href="#guides">Guides</a>
+          <nav
+            className={`hidden items-center gap-8 text-sm md:flex ${
+              scrolled || open ? "text-foreground" : "text-on-image"
+            }`}
+          >
+            <a className="transition-opacity hover:opacity-70" href="#journeys">Journeys</a>
+            <a className="transition-opacity hover:opacity-70" href="#glimpses">Glimpses</a>
+            <a className="transition-opacity hover:opacity-70" href="#packages">Packages</a>
+            <a className="transition-opacity hover:opacity-70" href="#guides">Guides</a>
           </nav>
           <div className="flex items-center gap-3">
             <a
@@ -315,14 +337,9 @@ function Index() {
 
       {/* Carousel */}
       <section id="journeys" className="mx-auto max-w-7xl px-5 py-20 sm:py-28">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow">The scenery</p>
-            <h2 className="mt-3 text-4xl sm:text-5xl">Places we take you</h2>
-          </div>
-          <p className="max-w-sm text-sm text-muted-foreground">
-            Five signature landscapes that shape almost every itinerary we write.
-          </p>
+        <div className="mb-10">
+          <p className="eyebrow">The scenery</p>
+          <h2 className="mt-3 text-4xl sm:text-5xl">Places we take you</h2>
         </div>
         <ImageCarousel slides={slides} />
       </section>
@@ -330,14 +347,9 @@ function Index() {
       {/* Video glimpses */}
       <section id="glimpses" className="border-y border-border bg-surface py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">Moving postcards</p>
-              <h2 className="mt-3 text-4xl sm:text-5xl">A glimpse in motion</h2>
-            </div>
-            <p className="max-w-sm text-sm text-muted-foreground">
-              Hover or tap a card to play. Short clips from the mornings our travellers wake up to.
-            </p>
+          <div className="mb-10">
+            <p className="eyebrow">Moving postcards</p>
+            <h2 className="mt-3 text-4xl sm:text-5xl">A glimpse in motion</h2>
           </div>
           <VideoGlimpses glimpses={glimpses} />
         </div>
