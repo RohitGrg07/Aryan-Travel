@@ -104,23 +104,24 @@ const glimpses: Glimpse[] = [
     caption: "Glimpse 03",
   },
   {
-    url: clipLake.url,
+    url: clipGurudongmar.url,
     poster: gurudongmarImg,
     title: "Stillness at Gurudongmar",
     caption: "Glimpse 04",
   },
   {
-    url: clipPeaks.url,
+    url: clipYumthang.url,
     poster: yumthangImg,
     title: "Blooms in Yumthang",
     caption: "Glimpse 05",
   },
   {
-    url: clipMonastery.url,
+    url: clipSilkroute.url,
     poster: silkrouteImg,
     title: "Bends of the Silk Route",
     caption: "Glimpse 06",
   },
+
 ];
 
 const packages = [
