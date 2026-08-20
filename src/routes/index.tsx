@@ -225,10 +225,19 @@ function Index() {
           <div className="flex items-center gap-3">
             <a
               href="tel:+919382763775"
-              className="hidden rounded-full bg-card px-5 py-2 text-sm font-semibold text-foreground shadow-[var(--shadow-soft)] transition-colors hover:bg-surface sm:inline-flex"
+              className="group relative hidden items-center gap-2 overflow-hidden rounded-full bg-card/90 px-5 py-2.5 text-sm font-semibold text-foreground shadow-[var(--shadow-soft)] ring-1 ring-border/70 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:text-on-image hover:shadow-lg hover:ring-transparent sm:inline-flex"
             >
-              +91 93827 63775
+              <span
+                className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                style={{ background: "var(--gradient-gold)" }}
+                aria-hidden
+              />
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-white/20 group-hover:text-on-image">
+                <Phone className="h-3.5 w-3.5" />
+              </span>
+              <span className="tracking-tight">+91 93827 63775</span>
             </a>
+
             <button
               type="button"
               aria-label="Toggle menu"
