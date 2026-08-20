@@ -28,6 +28,9 @@ import gurudongmarImg from "@/assets/gurudongmar.jpg";
 import clipPeaks from "@/assets/clip-peaks.mp4.asset.json";
 import clipLake from "@/assets/clip-lake.mp4.asset.json";
 import clipMonastery from "@/assets/clip-monastery.mp4.asset.json";
+import clipGurudongmar from "@/assets/clip-gurudongmar.mp4.asset.json";
+import clipYumthang from "@/assets/clip-yumthang.mp4.asset.json";
+import clipSilkroute from "@/assets/clip-silkroute.mp4.asset.json";
 import logoMark from "@/assets/aryan-mark.png.asset.json";
 
 
@@ -101,23 +104,24 @@ const glimpses: Glimpse[] = [
     caption: "Glimpse 03",
   },
   {
-    url: clipLake.url,
+    url: clipGurudongmar.url,
     poster: gurudongmarImg,
     title: "Stillness at Gurudongmar",
     caption: "Glimpse 04",
   },
   {
-    url: clipPeaks.url,
+    url: clipYumthang.url,
     poster: yumthangImg,
     title: "Blooms in Yumthang",
     caption: "Glimpse 05",
   },
   {
-    url: clipMonastery.url,
+    url: clipSilkroute.url,
     poster: silkrouteImg,
     title: "Bends of the Silk Route",
     caption: "Glimpse 06",
   },
+
 ];
 
 const packages = [
