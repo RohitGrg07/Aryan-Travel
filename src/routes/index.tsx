@@ -28,6 +28,9 @@ import gurudongmarImg from "@/assets/gurudongmar.jpg";
 import clipPeaks from "@/assets/clip-peaks.mp4.asset.json";
 import clipLake from "@/assets/clip-lake.mp4.asset.json";
 import clipMonastery from "@/assets/clip-monastery.mp4.asset.json";
+import clipGurudongmar from "@/assets/clip-gurudongmar.mp4.asset.json";
+import clipYumthang from "@/assets/clip-yumthang.mp4.asset.json";
+import clipSilkroute from "@/assets/clip-silkroute.mp4.asset.json";
 import logoMark from "@/assets/aryan-mark.png.asset.json";
 
 
