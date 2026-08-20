@@ -1,70 +1,81 @@
-import { useRef, useState } from "react";
-import { Play, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Play } from "lucide-react";
 
 export type Glimpse = {
-  url: string;
+  url?: string;
   poster: string;
   title: string;
   caption: string;
 };
 
 function GlimpseCard({ glimpse }: { glimpse: Glimpse }) {
-  const ref = useRef<HTMLVideoElement | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const frameRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
-  const toggle = () => {
-    const el = ref.current;
-    if (!el) return;
-    if (el.paused) {
-      void el.play();
-      setPlaying(true);
+  useEffect(() => {
+    const node = frameRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= 0.35),
+      { threshold: [0, 0.35, 0.6] },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !glimpse.url) return;
+    if (inView) {
+      el.muted = true;
+      const play = el.play();
+      if (play) void play.catch(() => undefined);
     } else {
       el.pause();
-      setPlaying(false);
     }
-  };
+  }, [inView, glimpse.url]);
+
+  const showVideo = Boolean(glimpse.url) && videoReady;
 
   return (
-    <figure className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-border lift">
-      <video
-        ref={ref}
-        src={glimpse.url}
-        poster={glimpse.poster}
-        muted={muted}
-        loop
-        playsInline
-        preload="none"
-        className="h-full w-full object-cover"
-        onMouseEnter={() => {
-          void ref.current?.play();
-          setPlaying(true);
-        }}
-        onMouseLeave={() => {
-          ref.current?.pause();
-          setPlaying(false);
-        }}
-        onClick={toggle}
+    <figure
+      ref={frameRef}
+      className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-border lift"
+    >
+      <img
+        src={glimpse.poster}
+        alt=""
+        aria-hidden
+        className={`absolute inset-0 h-full w-full object-cover ${inView ? "glimpse-motion" : ""}`}
       />
+
+      {glimpse.url ? (
+        <video
+          ref={videoRef}
+          src={glimpse.url}
+          poster={glimpse.poster}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="metadata"
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+            showVideo ? "opacity-100" : "opacity-0"
+          }`}
+          onCanPlay={() => setVideoReady(true)}
+          onError={() => setVideoReady(false)}
+        />
+      ) : null}
+
       <div className="pointer-events-none absolute inset-0 veil opacity-70 transition-opacity duration-500 group-hover:opacity-35" />
 
-      {!playing && (
+      {!inView && (
         <span className="pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary/90 text-primary-foreground">
           <Play className="h-5 w-5 translate-x-[1px]" fill="currentColor" />
         </span>
       )}
-
-      <button
-        type="button"
-        aria-label={muted ? "Unmute clip" : "Mute clip"}
-        onClick={() => {
-          setMuted((m) => !m);
-          if (ref.current) ref.current.muted = !muted;
-        }}
-        className="absolute right-3 top-3 rounded-full border border-border bg-background/80 p-2 transition-colors hover:bg-background"
-      >
-        {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-      </button>
 
       <figcaption className="absolute inset-x-0 bottom-0 p-5">
         <p className="eyebrow">{glimpse.caption}</p>

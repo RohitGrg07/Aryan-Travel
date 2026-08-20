@@ -25,14 +25,7 @@ import monasteryImg from "@/assets/monastery.jpg";
 import silkrouteImg from "@/assets/silkroute.jpg";
 import darjeelingImg from "@/assets/darjeeling.jpg";
 import gurudongmarImg from "@/assets/gurudongmar.jpg";
-import clipPeaks from "@/assets/clip-peaks.mp4.asset.json";
-import clipLake from "@/assets/clip-lake.mp4.asset.json";
-import clipMonastery from "@/assets/clip-monastery.mp4.asset.json";
-import clipGurudongmar from "@/assets/clip-gurudongmar.mp4.asset.json";
-import clipYumthang from "@/assets/clip-yumthang.mp4.asset.json";
-import clipSilkroute from "@/assets/clip-silkroute.mp4.asset.json";
-import logoMark from "@/assets/aryan-mark.png.asset.json";
-
+import logoMark from "@/assets/aryan-logo.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -91,37 +84,31 @@ const slides: Slide[] = [
 
 const glimpses: Glimpse[] = [
   {
-    url: clipPeaks.url,
     poster: heroImg,
     title: "Sunrise over Kanchenjunga",
     caption: "Glimpse 01",
   },
-  { url: clipLake.url, poster: tsomgoImg, title: "Wind on Tsomgo", caption: "Glimpse 02" },
+  { poster: tsomgoImg, title: "Wind on Tsomgo", caption: "Glimpse 02" },
   {
-    url: clipMonastery.url,
     poster: monasteryImg,
     title: "Morning at Rumtek",
     caption: "Glimpse 03",
   },
   {
-    url: clipGurudongmar.url,
     poster: gurudongmarImg,
     title: "Stillness at Gurudongmar",
     caption: "Glimpse 04",
   },
   {
-    url: clipYumthang.url,
     poster: yumthangImg,
     title: "Blooms in Yumthang",
     caption: "Glimpse 05",
   },
   {
-    url: clipSilkroute.url,
     poster: silkrouteImg,
     title: "Bends of the Silk Route",
     caption: "Glimpse 06",
   },
-
 ];
 
 const packages = [
@@ -139,7 +126,12 @@ const packages = [
     img: gurudongmarImg,
   },
   { name: "Gangtok · Pelling", nights: "05N / 06D", places: "Monasteries", img: monasteryImg },
-  { name: "North Sikkim Grand", nights: "06N / 07D", places: "Lachen · Yumthang", img: silkrouteImg },
+  {
+    name: "North Sikkim Grand",
+    nights: "06N / 07D",
+    places: "Lachen · Yumthang",
+    img: silkrouteImg,
+  },
   {
     name: "Sikkim & Darjeeling",
     nights: "07N / 08D",
@@ -151,8 +143,14 @@ const packages = [
 const guides = [
   { title: "Best time to visit", text: "March–June for blooms, October–December for clear peaks." },
   { title: "How to reach", text: "Fly to Bagdogra/Pakyong, rail to NJP, road from Siliguri." },
-  { title: "Permits & papers", text: "Protected area permits for North Sikkim and Nathula, handled by us." },
-  { title: "Altitude care", text: "Acclimatise a night in Lachen, hydrate, move slow above 14,000 ft." },
+  {
+    title: "Permits & papers",
+    text: "Protected area permits for North Sikkim and Nathula, handled by us.",
+  },
+  {
+    title: "Altitude care",
+    text: "Acclimatise a night in Lachen, hydrate, move slow above 14,000 ft.",
+  },
 ];
 
 const marquee = [
@@ -204,16 +202,15 @@ function Index() {
           scrolled || open ? "border-b border-border/60 bg-background/90" : "bg-transparent"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <a href="#top" className="flex items-center gap-2.5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5">
+          <a href="#top" className="flex items-center">
             <img
-              src={logoMark.url}
-              alt="Aryan Tours & Travels logo"
-              width={44}
-              height={44}
-              className="h-10 w-10 object-contain"
+              src={logoMark}
+              alt="Aryan Tours & Travels"
+              width={352}
+              height={436}
+              className="h-16 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.5)] sm:h-[4.75rem]"
             />
-            <span className="font-display text-lg tracking-tight">Aryan Tours</span>
           </a>
 
           <nav
@@ -221,10 +218,18 @@ function Index() {
               scrolled || open ? "text-foreground" : "text-on-image"
             }`}
           >
-            <a className="transition-opacity hover:opacity-70" href="#journeys">Journeys</a>
-            <a className="transition-opacity hover:opacity-70" href="#glimpses">Glimpses</a>
-            <a className="transition-opacity hover:opacity-70" href="#packages">Packages</a>
-            <a className="transition-opacity hover:opacity-70" href="#guides">Guides</a>
+            <a className="transition-opacity hover:opacity-70" href="#journeys">
+              Journeys
+            </a>
+            <a className="transition-opacity hover:opacity-70" href="#glimpses">
+              Glimpses
+            </a>
+            <a className="transition-opacity hover:opacity-70" href="#packages">
+              Packages
+            </a>
+            <a className="transition-opacity hover:opacity-70" href="#guides">
+              Guides
+            </a>
           </nav>
           <div className="flex items-center gap-3">
             <a
@@ -254,10 +259,18 @@ function Index() {
         </div>
         {open && (
           <nav className="flex flex-col gap-3 border-t border-border px-5 py-4 text-sm md:hidden">
-            <a onClick={() => setOpen(false)} href="#journeys">Journeys</a>
-            <a onClick={() => setOpen(false)} href="#glimpses">Glimpses</a>
-            <a onClick={() => setOpen(false)} href="#packages">Packages</a>
-            <a onClick={() => setOpen(false)} href="#guides">Guides</a>
+            <a onClick={() => setOpen(false)} href="#journeys">
+              Journeys
+            </a>
+            <a onClick={() => setOpen(false)} href="#glimpses">
+              Glimpses
+            </a>
+            <a onClick={() => setOpen(false)} href="#packages">
+              Packages
+            </a>
+            <a onClick={() => setOpen(false)} href="#guides">
+              Guides
+            </a>
           </nav>
         )}
       </header>
@@ -325,9 +338,7 @@ function Index() {
             ].map(([k, v]) => (
               <div key={v}>
                 <dt className="font-display text-3xl text-on-image sm:text-4xl">{k}</dt>
-                <dd className="mt-1 text-xs uppercase tracking-[0.2em] text-on-image-muted">
-                  {v}
-                </dd>
+                <dd className="mt-1 text-xs uppercase tracking-[0.2em] text-on-image-muted">{v}</dd>
               </div>
             ))}
           </dl>
@@ -376,10 +387,7 @@ function Index() {
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {packages.map((p) => (
-            <article
-              key={p.name}
-              className="group overflow-hidden rounded-2xl surface-panel lift"
-            >
+            <article key={p.name} className="group overflow-hidden rounded-2xl surface-panel lift">
               <div className="relative h-52 overflow-hidden">
                 <img
                   src={p.img}
@@ -476,8 +484,6 @@ function Index() {
             >
               Enquiry now
             </button>
-
-
           </div>
         </div>
       </section>

@@ -26,14 +26,18 @@ export function EnquiryDialog({
   onClose: () => void;
   subject?: string | undefined;
 }) {
-  const [sent, setSent] = useState(false);
+  const [resultMessage, setResultMessage] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   useEffect(() => {
     if (!open) return;
-    setSent(false);
+    setResultMessage("");
+    setIsSubmitting(false);
+
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
@@ -42,22 +46,41 @@ export function EnquiryDialog({
 
   if (!open) return null;
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const body = [
-      `Enquiry: ${subject ?? "Sikkim tour"}`,
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Phone: ${data.get("phone")}`,
-      `City: ${data.get("city")}`,
-      `Rooms: ${data.get("rooms")}`,
-      `Arrival: ${data.get("arrival")}`,
-    ].join("\n");
-    window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(
-      `Tour enquiry — ${subject ?? "Sikkim"}`,
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setIsSubmitting(true);
+    setResultMessage("Sending...");
+
+    // FIX 1: Capture the form DOM element immediately before async operations
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
+
+    // Web3Forms Required Configurations
+    formData.append("access_key", "0f9ebaad-96f9-410f-b00c-0d3715b83418");
+    formData.append("subject", `Tour enquiry — ${subject ?? "Sikkim Details"}`);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setResultMessage("Form Submitted Successfully! We will reply within a few hours.");
+        // FIX 2: Safely reset using our locked form reference and optional chaining
+        formElement?.reset();
+      } else {
+        console.error("Web3Forms Error:", data);
+        setResultMessage(data.message || "Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Network Error:", error);
+      setResultMessage("Network error. Please check your connection.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -129,17 +152,18 @@ export function EnquiryDialog({
               <Field label="City" name="city" />
               <Field label="Number of rooms" name="rooms" type="number" min={1} />
               <Field label="Arrival date" name="arrival" type="date" />
+
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="rounded-lg bg-primary px-8 py-3 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-90"
+                  disabled={isSubmitting}
+                  className="rounded-lg bg-primary px-8 py-3 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
-                  Submit
+                  {isSubmitting ? "Sending..." : "Submit"}
                 </button>
-                {sent && (
-                  <p className="mt-3 text-sm text-primary">
-                    Opening your mail app — we'll reply within a few hours.
-                  </p>
+
+                {resultMessage && (
+                  <p className="mt-3 text-sm font-medium text-primary">{resultMessage}</p>
                 )}
               </div>
             </form>
